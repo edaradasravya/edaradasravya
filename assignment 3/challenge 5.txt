@@ -1,0 +1,18 @@
+// Step 1: Include the standard input-output header file
+#include <stdio.h>
+
+int main() {
+    int i, j;  // loop counters
+
+    // Step 2: Outer loop controls the number of rows
+    for (i = 1; i <= 5; i++) {
+        // Step 3: Inner loop prints stars for each row
+        for (j = 1; j <= i; j++) {
+            printf("*");
+        }
+        // Step 4: Move to the next line after printing stars
+        printf("\n");
+    }
+
+    return 0;
+}

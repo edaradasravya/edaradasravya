@@ -1,0 +1,50 @@
+// Step 1: Include the standard input-output header file
+#include <stdio.h>
+
+// Step 2: Function to swap two numbers using pointers
+void swap(int *a, int *b) {
+    int temp = *a;   // store value at address a
+    *a = *b;         // assign value at address b to a
+    *b = temp;       // assign temp to b
+}
+
+int main() {
+    int x, y, n, i;
+
+    // Step 3: Input two numbers
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    // Step 4: Print addresses and values before swap
+    printf("\nBefore Swap:\n");
+    printf("x = %d, Address of x = %p\n", x, (void*)&x);
+    printf("y = %d, Address of y = %p\n", y, (void*)&y);
+
+    // Step 5: Call swap function
+    swap(&x, &y);
+
+    // Step 6: Print addresses and values after swap
+    printf("\nAfter Swap:\n");
+    printf("x = %d, Address of x = %p\n", x, (void*)&x);
+    printf("y = %d, Address of y = %p\n", y, (void*)&y);
+
+    // Step 7: Input array size
+    printf("\nEnter size of array: ");
+    scanf("%d", &n);
+
+    int arr[n];  // variable length array
+
+    // Step 8: Input array elements using pointers (no indexing)
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", (arr + i));  // arr+i points to ith element
+    }
+
+    // Step 9: Traverse array using pointers
+    printf("\nArray elements (using pointers):\n");
+    for (i = 0; i < n; i++) {
+        printf("Value = %d, Address = %p\n", *(arr + i), (void*)(arr + i));
+    }
+
+    return 0;
+}

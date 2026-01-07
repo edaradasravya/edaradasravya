@@ -1,0 +1,48 @@
+// Step 1: Include the standard input-output header file
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    
+    // Step 2: Ask the user for the number of elements
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    // Step 3: Declare an array with size n (no hardcoding)
+    int arr[n];
+
+    // Step 4: Read n elements into the array
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // Step 5: Initialize variables for sum, largest, smallest
+    int sum = 0;
+    int largest = arr[0];
+    int smallest = arr[0];
+
+    // Step 6: Iterate through the array
+    for (i = 0; i < n; i++) {
+        sum += arr[i];  // accumulate sum
+
+        if (arr[i] > largest) {
+            largest = arr[i];  // update largest
+        }
+        if (arr[i] < smallest) {
+            smallest = arr[i];  // update smallest
+        }
+    }
+
+    // Step 7: Calculate average
+    float average = (float)sum / n;
+
+    // Step 8: Print results neatly
+    printf("\n--- Results ---\n");
+    printf("Sum      : %d\n", sum);
+    printf("Average  : %.2f\n", average);
+    printf("Largest  : %d\n", largest);
+    printf("Smallest : %d\n", smallest);
+
+    return 0;
+}
